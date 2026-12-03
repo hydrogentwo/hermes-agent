@@ -1,0 +1,5 @@
+name: pi-bolt-provider
+kind: model-provider
+version: 1.0.0
+description: Pi-Bolt native agent backend (pi-bolt --mode rpc, JSONL stdio)
+author: Nous Research

@@ -226,6 +226,38 @@ hermes model
 
 Select **Custom endpoint** and follow the prompts. It will ask for the base URL and model name — use the values from whichever backend you set up above.
 
+Or edit `~/.hermes/config.yaml` directly:
+
+```yaml
+model:
+  default: "<model-id>"
+  provider: custom
+  base_url: "http://localhost:8080/v1"   # llama.cpp; :8000/v1 omlx/vLLM; :11434/v1 Ollama
+```
+
+### Atomic Chat and Unsloth
+
+Two more local servers work the same way — only the base URL changes:
+
+| Server | Base URL | API key |
+|--------|----------|---------|
+| **Atomic Chat** (desktop app, loopback-only by default) | `http://localhost:1337/v1` | not needed (`api_key: "not-needed"`) |
+| **Unsloth** via llama.cpp `llama-server` | `http://localhost:8080/v1` | optional (`--api-key`) |
+| **Unsloth** via `vllm serve unsloth/<model>` | `http://localhost:8000/v1` | optional |
+| **Unsloth Studio** (`unsloth studio -H 127.0.0.1 -p 8888`) | `http://localhost:8888/v1` | local key (`sk-unsloth-...` from Studio settings) |
+
+```yaml
+providers:
+  atomic:                                # or: unsloth
+    base_url: "http://localhost:1337/v1"  # :8080/v1 llama.cpp, :8000/v1 vLLM, :8888/v1 Studio
+    # api_key: "sk-unsloth-..."          # only for Unsloth Studio
+model:
+  provider: atomic
+  default: "<model-id loaded in the app>"
+```
+
+Then switch any time with `hermes --provider atomic -m <model>` or `/model` in chat. Use the model id exactly as the server lists it (`curl http://localhost:1337/v1/models`).
+
 ---
 
 ## Timeouts

@@ -40,6 +40,16 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 ```
 
+### macOS + Pi-Bolt backend (one command)
+
+On Apple-silicon macOS, install the CLI and the native [Pi-Bolt](https://github.com/opensec-git/Pi-Bolt) agent backend together (Pi-Bolt via Homebrew, config pointed at the `pi-bolt` provider — idempotent, no `sudo`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install-macos.sh | bash
+# from a checkout: ./scripts/install-macos.sh   (--dry-run to preview)
+pi-bolt login && hermes
+```
+
 ### Windows (native, PowerShell)
 
 > **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/hermes-agent/issues).
