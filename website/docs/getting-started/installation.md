@@ -96,6 +96,21 @@ If you want to install & run Hermes Desktop after a command-line only install, s
 hermes desktop
 ```
 
+#### macOS + Pi-Bolt backend (one command)
+On Apple-silicon macOS you can set up the CLI **and** the native [Pi-Bolt](https://github.com/opensec-git/Pi-Bolt) backend in one step — Pi-Bolt is installed via Homebrew (`opensec-git/tap/pi-bolt`), and `~/.hermes/config.yaml` is pointed at the `pi-bolt` provider:
+```bash
+curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install-macos.sh | bash
+# or from a checkout:
+./scripts/install-macos.sh            # add --dry-run to preview, --yes for no prompts
+```
+The script is idempotent and never uses `sudo`; it never rewrites an existing `model:` block in your config (it prints the snippet instead). Then:
+```bash
+pi-bolt login        # Pi-Bolt keeps its own provider auth in ~/.pi/agent
+hermes               # runs on the pi-bolt backend
+# or per-invocation:  hermes -z "your task" --provider pi-bolt -m anthropic/claude-sonnet-4.5
+```
+For fully offline local models instead of Pi-Bolt (Atomic Chat, Unsloth/llama.cpp/vLLM/Ollama via `provider: custom` + `base_url`), see [Local LLMs on Mac](../guides/local-llm-on-mac.md) and [Local Ollama setup](../guides/local-ollama-setup.md).
+
 ### Android / Termux
 
 Use the [Termux APT package](./termux.md) on aarch64 Android devices.
